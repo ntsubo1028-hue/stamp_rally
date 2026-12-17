@@ -82,8 +82,8 @@
       box-shadow: none;
     }
 
-    /* スタンプ台紙エリア（常時表示） */
     #stamp-area {
+      display: block;
       margin-top: 16px;
       padding-top: 16px;
       border-top: 2px dashed #f0d5c8;
@@ -301,4 +301,32 @@
     <h1>デジタルスタンプラリー</h1>
     <p class="lead">会場のQRコードをスマホのカメラで読み取るとスタンプが集まります。</p>
 
-    <div id="notice-
+    <div id="notice-box" class="notice-box"></div>
+
+    <div id="stamp-area">
+      <div id="progress-text" class="progress-wrap">0 / 4 個ゲット！</div>
+      <div id="stamp-grid" class="stamp-grid"></div>
+
+      <button id="btn-exchange" class="btn btn-disabled" type="button" disabled>景品と交換</button>
+      <div id="exchanged-badge" class="exchanged-badge">※景品は交換済みです</div>
+    </div>
+
+    <div id="storage-note" class="storage-note">※ブラウザの保存領域が使えない環境のため、この画面を開いている間のみ記録されます。</div>
+
+    <div class="debug-box">
+      <strong>【動作確認用テストリンク】</strong><br>
+      <a href="?qr=STAMP_AOMORI">青森QR</a>
+      <a href="?qr=STAMP_NIIGATA">新潟QR</a>
+      <a href="?qr=STAMP_TOKYO">東京QR</a>
+      <a href="?qr=STAMP_OSAKA">大阪QR</a>
+      <a href="?qr=INVALID_CODE">無効QR</a>
+      <a href="#" id="btn-debug-reset">データ初期化</a>
+    </div>
+  </div>
+
+  <script src="js/storage.js"></script>
+  <script src="js/qr.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

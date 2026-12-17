@@ -1,0 +1,24 @@
+{
+  "stampCount": 4,
+  "stamps": [
+    {
+      "id": 1,
+      "label": "青森",
+      "qrPattern": "STAMP_AOMORI"
+    },
+    {
+      "id": 2,
+      "label": "新潟",
+      "qrPattern": "STAMP_NIIGATA"
+    },
+    {
+      "id": 3,
+      "label": "東京",
+      "qrPattern": "STAMP_TOKYO"
+    },
+    {
+      "id": 4,
+      "label": "大阪",
+      "qrPattern": "STAMP_OSAKA" }
+  ]
+}
