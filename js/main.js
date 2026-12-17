@@ -5,7 +5,8 @@ var STAMP_JSON_URL = "stamps.json";
 
 function loadStampConfig(callback) {
   var xhr = new XMLHttpRequest();
-  xhr.open("GET", STAMP_JSON_URL, true);
+  var url = STAMP_JSON_URL + "?t=" + (new Date().getTime());
+  xhr.open("GET", url, true);
   xhr.onreadystatechange = function() {
     if (xhr.readyState === 4) {
       if (xhr.status === 200 || xhr.status === 0) {
@@ -35,11 +36,14 @@ function init() {
       return;
     }
 
+    renderEventHeader(stampConfig);
+
+    var scopeId = buildEventScopeId(stampConfig);
     var stampList = stampConfig.stamps || [];
     var configuredCount = typeof stampConfig.stampCount === "number" ? stampConfig.stampCount : stampList.length;
     var maxCount = configuredCount < stampList.length ? configuredCount : stampList.length;
 
-    var collectedIds = loadCollectedIds();
+    var collectedIds = loadCollectedIds(scopeId);
     var newlyGotId = null;
 
     var qrValue = getQueryParam(QR_PARAM_KEY);
@@ -52,14 +56,14 @@ function init() {
         showNotice("「" + matchedStamp.label + "」のスタンプはすでに取得済みです。", "notice-info");
       } else {
         collectedIds.push(matchedStamp.id);
-        saveCollectedIds(collectedIds);
+        saveCollectedIds(scopeId, collectedIds);
         newlyGotId = matchedStamp.id;
         showNotice("🌸 スタンプゲット！「" + matchedStamp.label + "」を押しました！", "notice-get");
         spawnSakuraPetals();
       }
     }
 
-    renderStamps(stampConfig, collectedIds, newlyGotId);
+    renderStamps(scopeId, stampConfig, collectedIds, newlyGotId);
 
     var btnExchange = document.getElementById("btn-exchange");
     if (btnExchange) {
@@ -72,8 +76,8 @@ function init() {
           "OKを押すと「交換済み」になり、元に戻せません。"
         );
         if (ok) {
-          setExchanged();
-          updateExchangeButton(loadCollectedIds().length, maxCount);
+          setExchanged(scopeId);
+          updateExchangeButton(scopeId, loadCollectedIds(scopeId).length, maxCount);
           showNotice("景品の交換が完了しました。ご参加ありがとうございました！", "notice-info");
         }
       };
@@ -83,7 +87,7 @@ function init() {
     if (btnReset) {
       btnReset.onclick = function(e) {
         if (e && e.preventDefault) e.preventDefault();
-        clearAllStorage();
+        clearEventStorage(scopeId);
         window.location.href = window.location.pathname;
       };
     }

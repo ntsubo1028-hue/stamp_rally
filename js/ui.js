@@ -3,6 +3,29 @@
 ======================================== */
 var SAKURA_PETAL_COUNT = 28;
 
+function renderEventHeader(stampConfig) {
+  var metaEl = document.getElementById("event-meta");
+  var titleEl = document.getElementById("event-title");
+  var verEl = document.getElementById("event-version");
+
+  var eventDate = (stampConfig && stampConfig.eventDate) ? String(stampConfig.eventDate) : "";
+  var eventName = (stampConfig && stampConfig.eventName) ? String(stampConfig.eventName) : "デジタルスタンプラリー";
+  var version = (stampConfig && stampConfig.version) ? String(stampConfig.version) : "1.0.0";
+
+  if (metaEl) {
+    metaEl.innerHTML = eventDate ? ("開催日：" + eventDate) : "STAMP RALLY";
+  }
+  if (titleEl) {
+    titleEl.innerHTML = eventName;
+  }
+  if (verEl) {
+    verEl.innerHTML = "ver." + version;
+  }
+  if (eventName) {
+    document.title = eventName + "（ver." + version + "）";
+  }
+}
+
 function spawnSakuraPetals() {
   var layer = document.getElementById("sakura-layer");
   if (!layer) return;
@@ -43,7 +66,7 @@ function showNotice(message, type) {
   box.style.display = "block";
 }
 
-function renderStamps(stampConfig, collectedIds, animateId) {
+function renderStamps(scopeId, stampConfig, collectedIds, animateId) {
   var area = document.getElementById("stamp-area");
   if (area) {
     area.style.display = "block";
@@ -91,15 +114,15 @@ function renderStamps(stampConfig, collectedIds, animateId) {
     progressText.innerHTML = collectedIds.length + " / " + maxCount + " 個ゲット！";
   }
 
-  updateExchangeButton(collectedIds.length, maxCount);
+  updateExchangeButton(scopeId, collectedIds.length, maxCount);
 }
 
-function updateExchangeButton(collectedCount, targetCount) {
+function updateExchangeButton(scopeId, collectedCount, targetCount) {
   var btn = document.getElementById("btn-exchange");
   var badge = document.getElementById("exchanged-badge");
   if (!btn) return;
 
-  if (isExchanged()) {
+  if (isExchanged(scopeId)) {
     btn.disabled = true;
     btn.className = "btn btn-disabled";
     btn.innerHTML = "景品交換済み";

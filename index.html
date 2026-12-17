@@ -31,22 +31,34 @@
       padding: 24px 16px;
       box-shadow: 0 8px 24px rgba(180, 110, 100, 0.12);
     }
+    .header-meta-row {
+      margin-bottom: 6px;
+    }
     .sub-tag {
       display: inline-block;
       font-size: 11px;
       font-weight: bold;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.06em;
       color: #c85a6e;
       background: #ffeef2;
       padding: 3px 10px;
       border-radius: 999px;
-      margin-bottom: 6px;
+      margin-right: 4px;
+    }
+    .version-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: bold;
+      color: #8a6d72;
+      background: #f7f0ed;
+      padding: 3px 8px;
+      border-radius: 999px;
     }
     h1 {
-      font-size: 21px;
+      font-size: 20px;
       color: #4a2e32;
       margin-bottom: 6px;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.03em;
     }
     .lead {
       font-size: 13px;
@@ -297,8 +309,11 @@
   <div id="sakura-layer"></div>
 
   <div class="container">
-    <div class="sub-tag">STAMP RALLY</div>
-    <h1>デジタルスタンプラリー</h1>
+    <div class="header-meta-row">
+      <span id="event-meta" class="sub-tag">STAMP RALLY</span>
+      <span id="event-version" class="version-tag">ver.1.0.0</span>
+    </div>
+    <h1 id="event-title">デジタルスタンプラリー</h1>
     <p class="lead">会場のQRコードをスマホのカメラで読み取るとスタンプが集まります。</p>
 
     <div id="notice-box" class="notice-box"></div>
