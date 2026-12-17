@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>スタンプラリー</title>
+  <style>
+    /* ========================================
+       1. 全体レイアウト・温かみのある和モダン調デザイン
+    ======================================== */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
+      background-color: #fdf6f0;
+      background-image: radial-gradient(#f5e2d8 1px, transparent 1px);
+      background-size: 16px 16px;
+      color: #3d2c2e;
+      text-align: center;
+      padding: 16px;
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+    .container {
+      position: relative;
+      max-width: 480px;
+      margin: 0 auto;
+      background: rgba(255, 255, 255, 0.96);
+      border: 2px solid #f0d5c8;
+      border-radius: 20px;
+      padding: 24px 16px;
+      box-shadow: 0 8px 24px rgba(180, 110, 100, 0.12);
+    }
+    .sub-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: bold;
+      letter-spacing: 0.08em;
+      color: #c85a6e;
+      background: #ffeef2;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+    h1 {
+      font-size: 21px;
+      color: #4a2e32;
+      margin-bottom: 6px;
+      letter-spacing: 0.04em;
+    }
+    .lead {
+      font-size: 13px;
+      color: #7a6366;
+      margin-bottom: 16px;
+    }
+
+    /* ボタン共通 */
+    .btn {
+      display: block;
+      width: 100%;
+      padding: 14px 16px;
+      font-size: 16px;
+      font-weight: bold;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      margin-top: 12px;
+      -webkit-appearance: none;
+      transition: transform 0.12s ease, opacity 0.2s ease;
+    }
+    .btn:active {
+      transform: scale(0.98);
+      -webkit-transform: scale(0.98);
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, #e86f88 0%, #d44d6a 100%);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(212, 77, 106, 0.28);
+    }
+    .btn-success {
+      background: linear-gradient(135deg, #34b38a 0%, #1f8f6b 100%);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(31, 143, 107, 0.28);
+    }
+    .btn-disabled {
+      background-color: #e6e2e0;
+      color: #999;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    /* ========================================
+       2. スタンプ帳エリア &「よくできました」風ハンコ
+    ======================================== */
+    #stamp-area {
+      display: none;
+      margin-top: 20px;
+      padding-top: 18px;
+      border-top: 2px dashed #f0d5c8;
+    }
+    .progress-wrap {
+      display: inline-block;
+      background: #fff7f2;
+      border: 1px solid #f0d5c8;
+      border-radius: 999px;
+      padding: 5px 16px;
+      font-size: 14px;
+      font-weight: bold;
+      color: #b84a5e;
+      margin-bottom: 14px;
+    }
+    .stamp-grid {
+      font-size: 0;
+    }
+    .stamp-slot {
+      display: inline-block;
+      width: 46%;
+      margin: 2%;
+      vertical-align: top;
+      background: #fffdfb;
+      border: 2px dashed #e2cdc5;
+      border-radius: 14px;
+      padding: 14px 6px 12px;
+      font-size: 13px;
+    }
+
+    /* ハンコ本体（「よくできました」丸型バッジ風） */
+    .stamp-badge {
+      position: relative;
+      width: 92px;
+      height: 92px;
+      margin: 0 auto 8px;
+      border-radius: 50%;
+      border: 2px dashed #d5c2bc;
+      background: #fff;
+      color: #bbb;
+      display: table;
+    }
+    .stamp-badge-inner {
+      display: table-cell;
+      vertical-align: middle;
+      text-align: center;
+      padding: 4px;
+    }
+    .stamp-top-tag {
+      display: block;
+      font-size: 9px;
+      letter-spacing: 0.05em;
+      font-weight: bold;
+      line-height: 1.1;
+      margin-bottom: 2px;
+      opacity: 0.85;
+    }
+    .stamp-main-label {
+      display: block;
+      font-size: 19px;
+      font-weight: 900;
+      line-height: 1.15;
+      letter-spacing: 0.04em;
+    }
+    .stamp-bottom-tag {
+      display: block;
+      font-size: 9px;
+      font-weight: bold;
+      line-height: 1.1;
+      margin-top: 2px;
+      letter-spacing: 0.06em;
+    }
+
+    /* 取得済み：朱色＆ゴールド系の「よくできました」印 */
+    .stamp-slot.collected {
+      border: 2px solid #f5b7c2;
+      background: #fff9fa;
+    }
+    .stamp-slot.collected .stamp-badge {
+      border: 3px solid #d9384e;
+      box-shadow: 0 0 0 2px #fff, 0 0 0 4px #f29aa6;
+      background: radial-gradient(circle, #fffdfd 60%, #ffeef1 100%);
+      color: #d9384e;
+      transform: rotate(-10deg);
+      -webkit-transform: rotate(-10deg);
+    }
+    .stamp-slot.collected .stamp-top-tag {
+      color: #e06c28;
+    }
+    .stamp-slot.collected .stamp-bottom-tag {
+      color: #c92a42;
+    }
+    .stamp-status-text {
+      font-size: 12px;
+      font-weight: bold;
+      color: #9e8d8f;
+    }
+    .stamp-slot.collected .stamp-status-text {
+      color: #d9384e;
+    }
+
+    /* 押印アニメーション */
+    @-webkit-keyframes stampPop {
+      0% { -webkit-transform: scale(2.6) rotate(-24deg); opacity: 0; }
+      65% { -webkit-transform: scale(0.92) rotate(-8deg); opacity: 1; }
+      100% { -webkit-transform: scale(1) rotate(-10deg); opacity: 1; }
+    }
+    @keyframes stampPop {
+      0% { transform: scale(2.6) rotate(-24deg); opacity: 0; }
+      65% { transform: scale(0.92) rotate(-8deg); opacity: 1; }
+      100% { transform: scale(1) rotate(-10deg); opacity: 1; }
+    }
+    .stamp-animate .stamp-badge {
+      -webkit-animation: stampPop 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      animation: stampPop 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* ========================================
+       3. 桜吹雪オーバーレイ＆アニメーション
+    ======================================== */
+    #sakura-layer {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 9999;
+      overflow: hidden;
+    }
+    .sakura-petal {
+      position: absolute;
+      top: -24px;
+      width: 14px;
+      height: 10px;
+      background: linear-gradient(135deg, #ffd6e0 0%, #ff9eb5 100%);
+      border-radius: 14px 0 14px 14px;
+      opacity: 0.92;
+      box-shadow: 0 1px 2px rgba(210, 90, 120, 0.15);
+      -webkit-animation: sakuraFall linear forwards;
+      animation: sakuraFall linear forwards;
+    }
+    @-webkit-keyframes sakuraFall {
+      0% {
+        top: -24px;
+        -webkit-transform: translateX(0) rotate(0deg);
+        opacity: 0.95;
+      }
+      50% {
+        -webkit-transform: translateX(28px) rotate(180deg);
+        opacity: 0.9;
+      }
+      100% {
+        top: 105vh;
+        -webkit-transform: translateX(-24px) rotate(360deg);
+        opacity: 0;
+      }
+    }
+    @keyframes sakuraFall {
+      0% {
+        top: -24px;
+        transform: translateX(0) rotate(0deg);
+        opacity: 0.95;
+      }
+      50% {
+        transform: translateX(28px) rotate(180deg);
+        opacity: 0.9;
+      }
+      100% {
+        top: 105vh;
+        transform: translateX(-24px) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    /* ========================================
+       4. 通知メッセージ・交換済みバッジ
+    ======================================== */
+    .notice-box {
+      display: none;
+      margin: 12px 0;
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: bold;
+    }
+    .notice-get {
+      background: #fff0f4;
+      border: 1px solid #f7b8c6;
+      color: #b82944;
+    }
+    .notice-info {
+      background: #eef7ff;
+      border: 1px solid #bddfff;
+      color: #1c538a;
+    }
+    .notice-error {
+      background: #fff2f0;
+      border: 1px solid #ffccc7;
+      color: #a8071a;
+    }
+    .exchanged-badge {
+      display: none;
+      margin-top: 12px;
+      padding: 10px;
+      background: #f2efed;
+      color: #6b5e60;
+      border-radius: 10px;
+      font-weight: bold;
+      font-size: 13px;
+    }
+
+    /* テスト用リンク（本番では削除してください） */
+    .debug-box {
+      margin-top: 28px;
+      padding: 12px;
+      background: #f7f4f2;
+      border-radius: 10px;
+      font-size: 12px;
+      text-align: left;
+      color: #666;
+    }
+    .debug-box a {
+      display: inline-block;
+      margin: 4px 6px 4px 0;
+      padding: 4px 8px;
+      background: #fff;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      color: #c85a6e;
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 桜吹雪用レイヤー -->
+  <div id="sakura-layer"></div>
+
+  <div class="container">
+    <div class="sub-tag">STAMP RALLY</div>
+    <h1>デジタルスタンプラリー</h1>
+    <p class="lead">会場のQRコードをスマホのカメラで読み取るとスタンプが集まります。</p>
+
+    <!-- メッセージ表示エリア -->
+    <div id="notice-box" class="notice-box"></div>
+
+    <!-- スタンプを見るボタン -->
+    <button id="btn-show-stamps" class="btn btn-primary" type="button">スタンプを見る</button>
+
+    <!-- スタンプ表示エリア -->
+    <div id="stamp-area">
+      <div id="progress-text" class="progress-wrap">0 / 4 個ゲット！</div>
+      <div id="stamp-grid" class="stamp-grid"></div>
+
+      <!-- 景品交換ボタン -->
+      <button id="btn-exchange" class="btn btn-disabled" type="button" disabled>景品と交換</button>
+      <div id="exchanged-badge" class="exchanged-badge">※景品は交換済みです</div>
+    </div>
+
+    <!-- 動作確認用（本番運用時はこのdivごと削除してください） -->
+    <div class="debug-box">
+      <strong>【動作確認用テストリンク】</strong><br>
+      <a href="?qr=STAMP_AOMORI">青森QR</a>
+      <a href="?qr=STAMP_NIIGATA">新潟QR</a>
+      <a href="?qr=STAMP_TOKYO">東京QR</a>
+      <a href="?qr=STAMP_OSAKA">大阪QR</a>
+      <a href="?qr=INVALID_CODE">無効QR</a>
+      <a href="#" id="btn-debug-reset">データ初期化</a>
+    </div>
+  </div>
+
+  <script>
+    /* ========================================
+       1. 定数・設定モジュール (config.js 分割予定)
+    ======================================== */
+    var STAMP_COUNT = 4; // スタンプ総数
+
+    // スタンプ定義（id: 内部管理用, label: 中央に表示する文字, qrPattern: QRコードに含まれる一致文字列）
+    var STAMP_LIST = [
+      { id: 1, label: "青森", qrPattern: "STAMP_AOMORI" },
+      { id: 2, label: "新潟", qrPattern: "STAMP_NIIGATA" },
+      { id: 3, label: "東京", qrPattern: "STAMP_TOKYO" },
+      { id: 4, label: "大阪", qrPattern: "STAMP_OSAKA" }
+    ];
+
+    var QR_PARAM_KEY = "qr"; // URLパラメータ名 例: index.html?qr=STAMP_AOMORI
+    var STORAGE_KEY_STAMPS = "stamp_rally_collected_v1";
+    var STORAGE_KEY_EXCHANGED = "stamp_rally_exchanged_v1";
+    var SAKURA_PETAL_COUNT = 28; // 一度に舞う桜の花びら数
+
+    /* ========================================
+       2. ストレージ管理モジュール (storage.js 分割予定)
+    ======================================== */
+    function loadCollectedIds() {
+      try {
+        var raw = localStorage.getItem(STORAGE_KEY_STAMPS);
+        if (!raw) return [];
+        var parsed = JSON.parse(raw);
+        return Object.prototype.toString.call(parsed) === "[object Array]" ? parsed : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveCollectedIds(ids) {
+      try {
+        localStorage.setItem(STORAGE_KEY_STAMPS, JSON.stringify(ids));
+      } catch (e) {
+      }
+    }
+
+    function isExchanged() {
+      try {
+        return localStorage.getItem(STORAGE_KEY_EXCHANGED) === "true";
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function setExchanged() {
+      try {
+        localStorage.setItem(STORAGE_KEY_EXCHANGED, "true");
+      } catch (e) {
+      }
+    }
+
+    /* ========================================
+       3. URL・QR判定モジュール (qr.js 分割予定)
+    ======================================== */
+    function getQueryParam(key) {
+      var query = window.location.search.substring(1);
+      if (!query) return null;
+      var vars = query.split("&");
+      for (var i = 0; i < vars.length; i++) {
+        var pair = vars[i].split("=");
+        if (decodeURIComponent(pair[0]) === key) {
+          return pair.length > 1 ? decodeURIComponent(pair[1].replace(/\+/g, " ")) : "";
+        }
+      }
+      return null;
+    }
+
+    function findStampByQrPattern(qrValue) {
+      for (var i = 0; i < STAMP_LIST.length; i++) {
+        if (STAMP_LIST[i].qrPattern === qrValue) {
+          return STAMP_LIST[i];
+        }
+      }
+      return null;
+    }
+
+    /* ========================================
+       4. 演出・UI描画モジュール (ui.js 分割予定)
+    ======================================== */
+    function spawnSakuraPetals() {
+      var layer = document.getElementById("sakura-layer");
+      if (!layer) return;
+
+      for (var i = 0; i < SAKURA_PETAL_COUNT; i++) {
+        (function(index) {
+          setTimeout(function() {
+            var petal = document.createElement("div");
+            petal.className = "sakura-petal";
+
+            var leftPercent = Math.random() * 96;
+            var durationSec = 2.4 + Math.random() * 2.0; // 2.4〜4.4秒で落下
+            var scale = 0.65 + Math.random() * 0.65;
+
+            petal.style.left = leftPercent + "%";
+            petal.style.width = Math.round(14 * scale) + "px";
+            petal.style.height = Math.round(10 * scale) + "px";
+            petal.style.webkitAnimationDuration = durationSec + "s";
+            petal.style.animationDuration = durationSec + "s";
+
+            layer.appendChild(petal);
+
+            // アニメーション終了後にDOMから削除してメモリを解放
+            setTimeout(function() {
+              if (petal && petal.parentNode) {
+                petal.parentNode.removeChild(petal);
+              }
+            }, (durationSec + 0.3) * 1000);
+          }, index * 55);
+        })(i);
+      }
+    }
+
+    function showNotice(message, type) {
+      var box = document.getElementById("notice-box");
+      box.innerHTML = message;
+      box.className = "notice-box " + type;
+      box.style.display = "block";
+    }
+
+    function renderStamps(collectedIds, animateId) {
+      var grid = document.getElementById("stamp-grid");
+      var html = "";
+
+      for (var i = 0; i < STAMP_COUNT; i++) {
+        var item = STAMP_LIST[i];
+        var isCollected = collectedIds.indexOf(item.id) !== -1;
+        var slotClass = "stamp-slot";
+
+        if (isCollected) {
+          slotClass += " collected";
+        }
+        if (animateId && item.id === animateId) {
+          slotClass += " stamp-animate";
+        }
+
+        var topTag = isCollected ? "★ よくできました ★" : "STAMP";
+        var bottomTag = isCollected ? "PASSED" : "---";
+
+        html += '<div class="' + slotClass + '">';
+        html += '  <div class="stamp-badge">';
+        html += '    <div class="stamp-badge-inner">';
+        html += '      <span class="stamp-top-tag">' + topTag + '</span>';
+        html += '      <span class="stamp-main-label">' + item.label + '</span>';
+        html += '      <span class="stamp-bottom-tag">' + bottomTag + '</span>';
+        html += '    </div>';
+        html += '  </div>';
+        html += '  <div class="stamp-status-text">' + (isCollected ? '取得済み' : '未取得') + '</div>';
+        html += '</div>';
+      }
+
+      grid.innerHTML = html;
+
+      var progressText = document.getElementById("progress-text");
+      progressText.innerHTML = collectedIds.length + " / " + STAMP_COUNT + " 個ゲット！";
+
+      updateExchangeButton(collectedIds.length);
+    }
+
+    function updateExchangeButton(collectedCount) {
+      var btn = document.getElementById("btn-exchange");
+      var badge = document.getElementById("exchanged-badge");
+
+      if (isExchanged()) {
+        btn.disabled = true;
+        btn.className = "btn btn-disabled";
+        btn.innerHTML = "景品交換済み";
+        badge.style.display = "block";
+      } else if (collectedCount >= STAMP_COUNT) {
+        btn.disabled = false;
+        btn.className = "btn btn-success";
+        btn.innerHTML = "景品と交換";
+        badge.style.display = "none";
+      } else {
+        btn.disabled = true;
+        btn.className = "btn btn-disabled";
+        btn.innerHTML = "景品と交換（あと" + (STAMP_COUNT - collectedCount) + "個）";
+        badge.style.display = "none";
+      }
+    }
+
+    function openStampArea(collectedIds, animateId) {
+      var area = document.getElementById("stamp-area");
+      area.style.display = "block";
+      renderStamps(collectedIds, animateId);
+    }
+
+    /* ========================================
+       5. 初期化・イベント制御 (main.js 分割予定)
+    ======================================== */
+    function init() {
+      var collectedIds = loadCollectedIds();
+      var newlyGotId = null;
+
+      var qrValue = getQueryParam(QR_PARAM_KEY);
+      if (qrValue !== null) {
+        var matchedStamp = findStampByQrPattern(qrValue);
+
+        if (!matchedStamp) {
+          showNotice("無効なQRコードです。会場のQRコードを読み取ってください。", "notice-error");
+        } else if (collectedIds.indexOf(matchedStamp.id) !== -1) {
+          showNotice("「" + matchedStamp.label + "」のスタンプはすでに取得済みです。", "notice-info");
+          openStampArea(collectedIds, null);
+        } else {
+          collectedIds.push(matchedStamp.id);
+          saveCollectedIds(collectedIds);
+          newlyGotId = matchedStamp.id;
+          showNotice("🌸 スタンプゲット！「" + matchedStamp.label + "」を押しました！", "notice-get");
+          openStampArea(collectedIds, newlyGotId);
+          spawnSakuraPetals();
+        }
+      }
+
+      var btnShow = document.getElementById("btn-show-stamps");
+      btnShow.onclick = function() {
+        openStampArea(loadCollectedIds(), null);
+      };
+
+      var btnExchange = document.getElementById("btn-exchange");
+      btnExchange.onclick = function() {
+        if (this.disabled) return;
+        var ok = window.confirm(
+          "【スタッフ確認用】\n" +
+          "このボタンはスタッフが押してください。\n\n" +
+          "景品をお渡ししましたか？\n" +
+          "OKを押すと「交換済み」になり、元に戻せません。"
+        );
+        if (ok) {
+          setExchanged();
+          updateExchangeButton(loadCollectedIds().length);
+          showNotice("景品の交換が完了しました。ご参加ありがとうございました！", "notice-info");
+        }
+      };
+
+      var btnReset = document.getElementById("btn-debug-reset");
+      if (btnReset) {
+        btnReset.onclick = function(e) {
+          if (e && e.preventDefault) e.preventDefault();
+          localStorage.removeItem(STORAGE_KEY_STAMPS);
+          localStorage.removeItem(STORAGE_KEY_EXCHANGED);
+          window.location.href = window.location.pathname;
+        };
+      }
+    }
+
+    init();
+  </script>
+</body>
+</html>
