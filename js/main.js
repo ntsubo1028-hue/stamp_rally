@@ -113,15 +113,6 @@ function init() {
         }
       };
     }
-
-    var btnReset = document.getElementById("btn-debug-reset");
-    if (btnReset) {
-      btnReset.onclick = function(e) {
-        if (e && e.preventDefault) e.preventDefault();
-        clearEventStorage(scopeId);
-        window.location.href = window.location.pathname;
-      };
-    }
   });
 }
 
