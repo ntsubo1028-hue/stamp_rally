@@ -1,31 +1,57 @@
 {
-  "eventDate": "04/18",
-  "eventName": "春のまちあるきスタンプラリー",
+  "eventDate": "12/18",
+  "eventName": "アグリフェスタ2026",
   "version": "1.0.0",
-  "stampCount": 4,
+  "stampCount": 9,
   "stamps": [
     {
       "id": 1,
-      "label": "青森",
-      "qrPattern": "STAMP_AOMORI",
-      "initialStamped": true
+      "label": "金融",
+      "qrPattern": "STAMP_KINYUU",
+      "initialStamped": false
     },
     {
       "id": 2,
-      "label": "新潟",
-      "qrPattern": "STAMP_NIIGATA",
+      "label": "共済",
+      "qrPattern": "STAMP_KYOUSAI",
       "initialStamped": false
     },
     {
       "id": 3,
-      "label": "東京",
-      "qrPattern": "STAMP_TOKYO",
+      "label": "DX推進課",
+      "qrPattern": "STAMP_DX",
       "initialStamped": false
     },
     {
       "id": 4,
-      "label": "大阪",
-      "qrPattern": "STAMP_OSAKA",
+      "label": "営農",
+      "qrPattern": "STAMP_EINOU",
+      "initialStamped": false
+    },
+        {
+      "id": 5,
+      "label": "FREE",
+      "qrPattern": "STAMP_SONOTA2",
+      "initialStamped": true
+    },    {
+      "id": 6,
+      "label": "生活",
+      "qrPattern": "STAMP_SEIKATSU",
+      "initialStamped": false
+    },    {
+      "id": 7,
+      "label": "園芸",
+      "qrPattern": "STAMP_ENGEI",
+      "initialStamped": false
+    },    {
+      "id": 8,
+      "label": "その他１",
+      "qrPattern": "STAMP_SONOTA1",
+      "initialStamped": false
+    },    {
+      "id": 9,
+      "label": "農業機械",
+      "qrPattern": "STAMP_KIKAI",
       "initialStamped": false
     }
   ]
