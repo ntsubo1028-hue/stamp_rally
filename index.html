@@ -17,8 +17,8 @@
       background-size: 16px 16px;
       color: #3d2c2e;
       text-align: center;
-      padding: 16px;
-      line-height: 1.5;
+      padding: 10px 12px;
+      line-height: 1.35;
       overflow-x: hidden;
     }
     .container {
@@ -27,55 +27,55 @@
       margin: 0 auto;
       background: rgba(255, 255, 255, 0.96);
       border: 2px solid #f0d5c8;
-      border-radius: 20px;
-      padding: 24px 16px;
-      box-shadow: 0 8px 24px rgba(180, 110, 100, 0.12);
+      border-radius: 18px;
+      padding: 14px 12px;
+      box-shadow: 0 6px 20px rgba(180, 110, 100, 0.12);
     }
     .header-meta-row {
-      margin-bottom: 6px;
+      margin-bottom: 4px;
     }
     .sub-tag {
       display: inline-block;
-      font-size: 11px;
+      font-size: 10px;
       font-weight: bold;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.05em;
       color: #c85a6e;
       background: #ffeef2;
-      padding: 3px 10px;
+      padding: 2px 8px;
       border-radius: 999px;
       margin-right: 4px;
     }
     .version-tag {
       display: inline-block;
-      font-size: 11px;
+      font-size: 10px;
       font-weight: bold;
       color: #8a6d72;
       background: #f7f0ed;
-      padding: 3px 8px;
+      padding: 2px 7px;
       border-radius: 999px;
     }
     h1 {
-      font-size: 20px;
+      font-size: 18px;
       color: #4a2e32;
-      margin-bottom: 6px;
-      letter-spacing: 0.03em;
+      margin-bottom: 3px;
+      letter-spacing: 0.02em;
     }
     .lead {
-      font-size: 13px;
+      font-size: 11px;
       color: #7a6366;
-      margin-bottom: 12px;
+      margin-bottom: 8px;
     }
 
     .btn {
       display: block;
       width: 100%;
-      padding: 14px 16px;
-      font-size: 16px;
+      padding: 11px 14px;
+      font-size: 15px;
       font-weight: bold;
       border: none;
       border-radius: 12px;
       cursor: pointer;
-      margin-top: 14px;
+      margin-top: 10px;
       -webkit-appearance: none;
       touch-action: manipulation;
     }
@@ -96,8 +96,8 @@
 
     #stamp-area {
       display: block;
-      margin-top: 16px;
-      padding-top: 16px;
+      margin-top: 10px;
+      padding-top: 10px;
       border-top: 2px dashed #f0d5c8;
     }
     .progress-wrap {
@@ -105,32 +105,44 @@
       background: #fff7f2;
       border: 1px solid #f0d5c8;
       border-radius: 999px;
-      padding: 5px 16px;
-      font-size: 14px;
+      padding: 3px 12px;
+      font-size: 12px;
       font-weight: bold;
       color: #b84a5e;
-      margin-bottom: 14px;
+      margin-bottom: 8px;
     }
     .stamp-grid {
       font-size: 0;
     }
+    .stamp-row {
+      font-size: 0;
+      line-height: 0;
+    }
     .stamp-slot {
       display: inline-block;
-      width: 46%;
-      margin: 2%;
       vertical-align: top;
       background: #fffdfb;
       border: 2px dashed #e2cdc5;
-      border-radius: 14px;
-      padding: 14px 6px 12px;
-      font-size: 13px;
+      border-radius: 12px;
+      font-size: 12px;
+      line-height: 1.2;
+      overflow: hidden;
+    }
+    .stamp-slot-inner {
+      display: table;
+      width: 100%;
+      height: 100%;
+    }
+    .stamp-slot-content {
+      display: table-cell;
+      vertical-align: middle;
+      text-align: center;
+      padding: 2px;
     }
 
     .stamp-badge {
       position: relative;
-      width: 92px;
-      height: 92px;
-      margin: 0 auto 8px;
+      margin: 0 auto 3px;
       border-radius: 50%;
       border: 2px dashed #d5c2bc;
       background: #fff;
@@ -141,31 +153,28 @@
       display: table-cell;
       vertical-align: middle;
       text-align: center;
-      padding: 4px;
+      padding: 2px;
     }
     .stamp-top-tag {
       display: block;
-      font-size: 9px;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.03em;
       font-weight: bold;
-      line-height: 1.1;
-      margin-bottom: 2px;
+      line-height: 1.05;
+      margin-bottom: 1px;
       opacity: 0.85;
     }
     .stamp-main-label {
       display: block;
-      font-size: 19px;
       font-weight: 900;
-      line-height: 1.15;
-      letter-spacing: 0.04em;
+      line-height: 1.1;
+      letter-spacing: 0.02em;
     }
     .stamp-bottom-tag {
       display: block;
-      font-size: 9px;
       font-weight: bold;
-      line-height: 1.1;
-      margin-top: 2px;
-      letter-spacing: 0.06em;
+      line-height: 1.05;
+      margin-top: 1px;
+      letter-spacing: 0.04em;
     }
 
     .stamp-slot.collected {
@@ -173,8 +182,8 @@
       background: #fff9fa;
     }
     .stamp-slot.collected .stamp-badge {
-      border: 3px solid #d9384e;
-      box-shadow: 0 0 0 2px #fff, 0 0 0 4px #f29aa6;
+      border: 2px solid #d9384e;
+      box-shadow: 0 0 0 1px #fff, 0 0 0 3px #f29aa6;
       background: radial-gradient(circle, #fffdfd 60%, #ffeef1 100%);
       color: #d9384e;
       transform: rotate(-10deg);
@@ -187,21 +196,21 @@
       color: #c92a42;
     }
     .stamp-status-text {
-      font-size: 12px;
       font-weight: bold;
       color: #9e8d8f;
+      line-height: 1.1;
     }
     .stamp-slot.collected .stamp-status-text {
       color: #d9384e;
     }
 
     @-webkit-keyframes stampPop {
-      0% { -webkit-transform: scale(2.6) rotate(-24deg); opacity: 0; }
+      0% { -webkit-transform: scale(2.4) rotate(-24deg); opacity: 0; }
       65% { -webkit-transform: scale(0.92) rotate(-8deg); opacity: 1; }
       100% { -webkit-transform: scale(1) rotate(-10deg); opacity: 1; }
     }
     @keyframes stampPop {
-      0% { transform: scale(2.6) rotate(-24deg); opacity: 0; }
+      0% { transform: scale(2.4) rotate(-24deg); opacity: 0; }
       65% { transform: scale(0.92) rotate(-8deg); opacity: 1; }
       100% { transform: scale(1) rotate(-10deg); opacity: 1; }
     }
@@ -245,10 +254,10 @@
 
     .notice-box {
       display: none;
-      margin: 12px 0;
-      padding: 12px 14px;
-      border-radius: 12px;
-      font-size: 14px;
+      margin: 8px 0;
+      padding: 8px 10px;
+      border-radius: 10px;
+      font-size: 12px;
       font-weight: bold;
     }
     .notice-get {
@@ -268,34 +277,34 @@
     }
     .exchanged-badge {
       display: none;
-      margin-top: 12px;
-      padding: 10px;
+      margin-top: 8px;
+      padding: 6px;
       background: #f2efed;
       color: #6b5e60;
-      border-radius: 10px;
+      border-radius: 8px;
       font-weight: bold;
-      font-size: 13px;
+      font-size: 11px;
     }
     .storage-note {
-      margin-top: 10px;
-      font-size: 11px;
+      margin-top: 8px;
+      font-size: 10px;
       color: #9e6b74;
       display: none;
     }
 
     .debug-box {
-      margin-top: 28px;
-      padding: 12px;
+      margin-top: 16px;
+      padding: 10px;
       background: #f7f4f2;
       border-radius: 10px;
-      font-size: 12px;
+      font-size: 11px;
       text-align: left;
       color: #666;
     }
     .debug-box a {
       display: inline-block;
-      margin: 4px 6px 4px 0;
-      padding: 4px 8px;
+      margin: 3px 4px 3px 0;
+      padding: 3px 7px;
       background: #fff;
       border: 1px solid #ddd;
       border-radius: 6px;

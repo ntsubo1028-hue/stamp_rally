@@ -1,53 +1,32 @@
 {
-  "eventDate": "12/18",
-  "eventName": "アグリフェスタ",
+  "eventDate": "04/18",
+  "eventName": "春のまちあるきスタンプラリー",
   "version": "1.0.0",
-  "stampCount": 8,
+  "stampCount": 4,
   "stamps": [
     {
       "id": 1,
-      "label": "金融部",
-      "qrPattern": "STAMP_KINYUU"
+      "label": "青森",
+      "qrPattern": "STAMP_AOMORI",
+      "initialStamped": true
     },
     {
       "id": 2,
-      "label": "共済部",
-      "qrPattern": "STAMP_KYOUSAI"
+      "label": "新潟",
+      "qrPattern": "STAMP_NIIGATA",
+      "initialStamped": false
     },
     {
       "id": 3,
-      "label": "DX推進課",
-      "qrPattern": "STAMP_DX"
+      "label": "東京",
+      "qrPattern": "STAMP_TOKYO",
+      "initialStamped": false
     },
     {
       "id": 4,
-      "label": "営農企画",
-      "qrPattern": "STAMP_EINOU"
-    },
-    {
-      "id": 5,
-      "label": "農業機械",
-      "qrPattern": "STAMP_KIKAI"
-    },
-        {
-      "id": 6,
-      "label": "生活",
-      "qrPattern": "STAMP_SEIKATSU"
-    },
-        {
-      "id": 7,
-      "label": "園芸特産",
-      "qrPattern": "STAMP_ENGEI"
-    },
-        {
-      "id": 8,
-      "label": "その他１",
-      "qrPattern": "STAMP_SONOTA1"
-    },
-        {
-      "id": 9,
-      "label": "その他２",
-      "qrPattern": "STAMP_SONOTA2"
-    }    
+      "label": "大阪",
+      "qrPattern": "STAMP_OSAKA",
+      "initialStamped": false
+    }
   ]
 }

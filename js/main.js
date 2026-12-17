@@ -24,6 +24,26 @@ function loadStampConfig(callback) {
   xhr.send(null);
 }
 
+function mergeInitialStampedIds(stampList, maxCount, collectedIds) {
+  var merged = collectedIds.slice();
+  var changed = false;
+
+  for (var i = 0; i < maxCount; i++) {
+    var item = stampList[i];
+    if (item && item.initialStamped === true) {
+      if (merged.indexOf(item.id) === -1) {
+        merged.push(item.id);
+        changed = true;
+      }
+    }
+  }
+
+  return {
+    ids: merged,
+    changed: changed
+  };
+}
+
 function init() {
   var note = document.getElementById("storage-note");
   if (note && !STORAGE_AVAILABLE) {
@@ -43,7 +63,13 @@ function init() {
     var configuredCount = typeof stampConfig.stampCount === "number" ? stampConfig.stampCount : stampList.length;
     var maxCount = configuredCount < stampList.length ? configuredCount : stampList.length;
 
-    var collectedIds = loadCollectedIds(scopeId);
+    var loadedIds = loadCollectedIds(scopeId);
+    var initialResult = mergeInitialStampedIds(stampList, maxCount, loadedIds);
+    var collectedIds = initialResult.ids;
+    if (initialResult.changed) {
+      saveCollectedIds(scopeId, collectedIds);
+    }
+
     var newlyGotId = null;
 
     var qrValue = getQueryParam(QR_PARAM_KEY);
@@ -64,6 +90,11 @@ function init() {
     }
 
     renderStamps(scopeId, stampConfig, collectedIds, newlyGotId);
+
+    // 画面回転・リサイズ時にも1画面フィットサイズを再計算
+    window.onresize = function() {
+      renderStamps(scopeId, stampConfig, loadCollectedIds(scopeId), null);
+    };
 
     var btnExchange = document.getElementById("btn-exchange");
     if (btnExchange) {
